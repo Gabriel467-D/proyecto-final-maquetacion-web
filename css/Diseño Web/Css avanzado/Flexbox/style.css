@@ -1,0 +1,19 @@
+.flex-container{
+    display: flex; /*de esta forma hacemos que se comporte como flexbox*/
+    /* flex-flow:row nowrap; /*nowrap es no contenido y wrap lo contrario 
+    align-items: center;
+    align-content: center; */
+    height: 500px;
+    background-color: #554b70;
+}
+
+.flex-container > div { /*esto se escribe asi para que los hijos de flex-container que son div tengan estas caracteristicas*/
+    background-color: aqua;
+    width: 100px;
+    height: 100px;
+    text-align: center;
+    line-height: 100px;
+    font-size: 30px;
+    margin: 10px;
+    
+}

@@ -1,0 +1,10 @@
+
+    /* background-color: rgb(rgb(182, 34, 150), rgb(0, 13, 128), rgb(174, 68, 216));
+    background-image: url(img/thumb-1920-679897.jpg);
+    background-repeat: no-repeat; 
+    background-attachment: fixed;  */
+
+body{
+    background: #5d00ff url(img/thumb-1920-679897.jpg) no-repeat right top;
+    background-size: cover;       
+}

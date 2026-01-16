@@ -1,0 +1,29 @@
+input[type="text"]{
+    background-color: beige;
+}
+
+input[type="text"]:hover{
+    background-color: rgb(238, 234, 234);
+}
+
+input[type="number"]{
+    background-color: rgb(216, 216, 213);
+}
+input[type="email"]{
+    background-color: rgb(216, 216, 213);
+}
+input[type="date"]{
+    background-color: rgb(216, 216, 213);
+}
+input[type="number"]:hover{
+    background-color: rgb(216, 216, 213);
+    opacity: 0.8;
+}
+input[type="email"]:hover{
+    background-color: rgb(216, 216, 213);
+    opacity: 0.8;
+}
+input[type="date"]:hover{
+    background-color: rgb(216, 216, 213);
+    opacity: 0.8;
+}

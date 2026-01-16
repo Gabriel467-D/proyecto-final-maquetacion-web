@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de RM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Aplicacion de Entrenamiento</h1>
+    <h4>Demo desarrollada por Emanuel Diaz</h4>
+    <p class="subtitle">Fuerza • Entrenamiento • Nutrición</p>
+
+    <div class="grid">
+
+        <!-- DATOS USUARIO -->
+        <div class="card">
+            <h2>Datos del Usuario</h2>
+
+            <input type="text" id="nombre" placeholder="Nombre">
+            <input type="text" id="apellido" placeholder="Apellido">
+            <input type="number" id="pesoUsuario" placeholder="Peso corporal (kg)">
+            <input type="number" id="altura" placeholder="Altura (cm)">
+        </div>
+
+        <!-- TIPO ENTRENAMIENTO -->
+        <div class="card">
+    <h2>Tipo de Entrenamiento</h2>
+
+    <div class="btn-group">
+        <button class="btn active" onclick="setTipo('hipertrofia', this)">Hipertrofia</button>
+        <button class="btn" onclick="setTipo('potencia', this)">Potencia</button>
+        <button class="btn" onclick="setTipo('funcional', this)">Funcional</button>
+    </div>
+
+    <button class="main-btn" onclick="generarRutina()">Generar rutina</button>
+
+    <div class="resultado" id="resultadoRutina">—</div>
+</div>
+
+        <!-- CALCULO RM -->
+        <div class="card">
+            <h2>Cálculo de RM</h2>
+
+            <select id="ejercicio">
+                <option value="banca">Press Banca</option>
+                <option value="sentadilla">Sentadilla</option>
+                <option value="peso_muerto">Peso Muerto</option>
+                <option value="militar">Press Militar</option>
+            </select>
+
+            <input type="number" id="peso" placeholder="Peso levantado (kg)">
+            <input type="number" id="reps" placeholder="Repeticiones">
+
+            <button class="main-btn" onclick="calcularRM()">Calcular RM</button>
+
+            <div class="resultado" id="resultadoRM">—</div>
+        </div>
+
+        <!-- PLAN ALIMENTACION -->
+        <div class="card">
+            <h2>Plan de Alimentación</h2>
+
+            <button class="main-btn" onclick="generarPlan()">Generar plan</button>
+
+            <div class="resultado" id="resultadoPlan">—</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let tipoEntrenamiento = "hipertrofia";
+
+function setTipo(tipo, btn) {
+    tipoEntrenamiento = tipo;
+    document.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+}
+
+function calcularRM() {
+    const peso = parseFloat(document.getElementById("peso").value);
+    const reps = parseInt(document.getElementById("reps").value);
+    const ejercicio = document.getElementById("ejercicio").value;
+
+    if (!peso || !reps || reps <= 0) {
+        document.getElementById("resultadoRM").innerText = "Valores inválidos";
+        return;
+    }
+
+    let rm = peso * (1 + reps / 30);
+
+    const factores = {
+        banca: 1.0,
+        sentadilla: 1.05,
+        peso_muerto: 1.08,
+        militar: 0.95
+    };
+
+    rm *= factores[ejercicio];
+
+    if (tipoEntrenamiento === "potencia") rm *= 1.03;
+    if (tipoEntrenamiento === "funcional") rm *= 0.97;
+
+    document.getElementById("resultadoRM").innerText =
+        `RM estimado: ${rm.toFixed(1)} kg`;
+}
+
+function generarPlan() {
+    const peso = parseFloat(document.getElementById("pesoUsuario").value);
+
+    if (!peso) {
+        document.getElementById("resultadoPlan").innerText =
+            "Ingresá tu peso corporal";
+        return;
+    }
+
+    let p, c, g;
+
+    if (tipoEntrenamiento === "hipertrofia") {
+        p = peso * 2.0; c = peso * 4.0; g = peso * 1.0;
+    } else if (tipoEntrenamiento === "potencia") {
+        p = peso * 2.2; c = peso * 3.5; g = peso * 0.9;
+    } else {
+        p = peso * 1.8; c = peso * 3.0; g = peso * 1.1;
+    }
+
+    document.getElementById("resultadoPlan").innerHTML = `
+        Proteínas: ${p.toFixed(0)} g<br>
+        Carbohidratos: ${c.toFixed(0)} g<br>
+        Grasas: ${g.toFixed(0)} g
+    `;
+}
+</script>
+
+</body>
+</html>

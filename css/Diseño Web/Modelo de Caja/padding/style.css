@@ -1,0 +1,27 @@
+div,span{
+    border: 2px solid black;
+    border-radius: 20px;
+}
+
+.cajita{
+    
+    width: 300px;
+    height: 150px;
+    background-color: red;
+    margin: 5px;
+    padding-top:10px;
+    padding-right: 10px;
+    padding-left: 20px;
+    
+}
+.cajita2{
+    color: white;
+    width: 300px;
+    height: 150px;
+   background-color: blue;
+   margin: 5px;
+   padding-bottom: 10px;
+   padding-right: 10px;
+   padding-left: 20px;
+   
+}

@@ -1,0 +1,18 @@
+div p{
+    background-color: aquamarine;
+} /* } este selector desendiente es el "espacio", hace que todos los hijos del div que sean P hereden la caracteristicas */
+
+div>p{
+    background-color: rgb(253, 255, 127);
+} /* } este selector de hijo (>) , solo aplica para los hijos p que estan dentro del div */
+
+div+p {
+       background-color: #ea7fff; 
+ 
+} /* } este selector de hermano adyacente + , solo aplica para el primer hijo del div, luego para el segundo primero y asi sucesivamente */
+
+div~p{
+     background-color: hsl(0, 100%, 75%); 
+} /*El selector general de hermanos en CSS es la tilde (~), que selecciona todos los elementos hermanos que siguen a un elemento específico, compartiendo el mismo padre, sin importar si son adyacentes o no*/
+
+

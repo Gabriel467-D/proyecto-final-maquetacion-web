@@ -1,0 +1,25 @@
+/* COLORES */
+/* color name: 140 tipos de nombres en css     */
+h4{
+    color:red;
+    background-color: black;
+
+    
+}
+/* colores RGB:red,green,blue */
+h4{
+    color: rgb(31, 107, 92);
+    background-color: rgba(255, 0, 255, 0.5); /* Tiene alpha que es la transparencia */  
+}
+
+/* Colores con codigo exageximal */
+h4{
+    color:#ff0000;
+    background-color: #00ff0874;
+}
+
+/* colores HLS */
+h4{
+    color: hsl(10, 50%, 80%);
+    background-color: hsl(0, 30%, 40%);
+}

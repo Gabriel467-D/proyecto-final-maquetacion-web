@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1f2933, #0b0f14);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 30px;
+}
+
+h1 {
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: large;
+    font-style: oblique border;
+    opacity: 0.7;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    flex: 1 1 280px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: #111827;
+    color: #fff;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: #111827;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.btn.active {
+    background: linear-gradient(135deg, #22d3ee, #2563eb);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.5);
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+}
+
+.resultado {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+}

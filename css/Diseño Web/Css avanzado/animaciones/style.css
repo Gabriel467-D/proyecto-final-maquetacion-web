@@ -1,0 +1,33 @@
+div{
+     width: 100px;
+    height: 100px;
+    background-color: hsl(0, 100%, 50%);
+    margin: 3px;
+}
+
+
+
+.curva1{
+   
+    animation: prueba 2s linear  infinite alternate;}
+.curva2{
+    
+    animation: prueba 2s ease  infinite alternate;}
+.curva3{
+    
+    animation: prueba 2s ease-in  infinite alternate;}
+.curva4{
+   
+    animation: prueba 2s ease-out infinite alternate;}
+.curva5{
+   
+    animation: prueba 2s ease-in-out  infinite alternate;}
+
+@keyframes prueba{
+    from{
+        width: 100px
+    }
+    to{
+         width: 300px
+    }
+    }

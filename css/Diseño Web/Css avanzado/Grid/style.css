@@ -1,0 +1,75 @@
+.grid-container{
+    display: grid; /*de esta forma tenemos un contenedor que funciona como cuadricula */
+
+
+
+   grid-template-areas: 
+   "header header header"
+   "navbar navbar navbar"
+   "news . marketing"
+   "news . marketing"
+   "news . banner"
+   "footer footer footer"
+   ;
+
+    background-color: rgb(38, 0, 255);
+    border: 2px groove black;
+    padding: 10px;
+    gap: 5px;
+  
+    
+}
+.grid-item{
+    background-color: rgb(28, 210, 255);
+    border: 1px solid black;
+    padding: 20px;
+    font-size: 30px;
+    text-align: center;
+}
+.item1{
+    grid-area: header;
+}
+.item2{
+    grid-area: navbar;
+}
+.item3{
+    grid-area: news;
+}
+.item4{
+    grid-area: marketing;
+}
+.item5{
+    grid-area: banner;
+}
+.item6{
+    grid-area: footer;
+}
+
+@media screen and (max-width: 990px) {
+.grid-container{
+    grid-template-areas: 
+   "header header header"
+   "navbar navbar navbar"   
+   "news news marketing"
+   "news news marketing"
+   "news news banner"
+   "footer footer footer"
+   ;
+
+    }
+    
+}
+
+@media  screen and (max-width: 600px) {
+.grid-container{
+    grid-template-areas: 
+   "header"
+   "navbar"   
+   "news"
+   "marketing"
+   "banner"
+   "footer"
+   ;
+
+    }
+}
